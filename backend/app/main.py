@@ -9,7 +9,12 @@ from app.routes import auth, history, interview, resume
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="InterviewForge API", version="1.0.0", description="AI-powered mock interview platform.")
-app.add_middleware(CORSMiddleware, allow_origins=[get_settings().client_url],
+allowed_origins = [
+    origin.strip()
+    for origin in get_settings().client_url.split(",")
+    if origin.strip()
+]
+app.add_middleware(CORSMiddleware, allow_origins=allowed_origins,
                    allow_credentials=False, allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
                    allow_headers=["Authorization", "Content-Type"])
 

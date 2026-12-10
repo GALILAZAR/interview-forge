@@ -104,6 +104,10 @@ npm run dev
 
 Open http://localhost:5173. The frontend uses VITE_API_URL=http://localhost:8000/api by default.
 
+For deployment, set `VITE_API_URL=https://your-backend.example.com/api` on the frontend and
+`CLIENT_URL=https://your-frontend.example.com` on the backend. Separate multiple allowed frontend
+origins with commas.
+
 ## API reference
 
 | Method | Endpoint | Purpose |
